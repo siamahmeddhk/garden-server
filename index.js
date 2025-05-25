@@ -51,6 +51,14 @@ async function run() {
 });
 
 
+
+//  app.get('/tips', async(req,res) => {
+//     const result = await tipscollection.find().toArray();
+//     res.send(result);
+//   })
+
+
+
    app.get('/tips', async(req,res) => {
       const result = await tipscollection
       .find({availability: "Public"})
@@ -58,10 +66,18 @@ async function run() {
       .toArray()
       res.send(result)
    })
+   
 
+    app.get('/tips/:id', async(req, res) => {
+    const id = req.params.id;
+    const quary = {_id: new ObjectId(id)};
+    const result = await tipscollection.findOne(quary);
+    res.send(result);
+  })
+   
+ 
 
-
-  app.post('/tips', async (req, res) => {
+   app.post('/tips', async (req, res) => {
     const tipsdata = req.body;
     const result = await tipscollection.insertOne(tipsdata);
     res.send(result)
@@ -73,6 +89,19 @@ async function run() {
       const quary = {_id: new ObjectId(id)}
       const result = await tipscollection.deleteOne(quary)
       res.send(result)
+   })
+
+
+   app.put('/tips/:id', async(req, res)=>{
+    const id = req.params.id
+    const quary = {_id: new ObjectId(id)}
+    const updatedtips = req.body
+    const updatedoc = {
+      $set : updatedtips
+    }
+    const result = await tipscollection.updateOne(quary, updatedoc)
+    res.send(result)
+
    })
 
  
