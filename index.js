@@ -130,8 +130,7 @@
 //     console.log("Pinged your deployment. You successfully connected to MongoDB!");
 //   } finally {
 //     // Ensures that the client will close when you finish/error
-//     // await client.close();
-//   }
+//     ////   }
 // }
 // run().catch(console.dir);
 
@@ -252,8 +251,7 @@
 //     console.log("✅ MongoDB Connected Successfully!");
 //   } finally {
 //     // Optionally close DB connection
-//     // await client.close();
-//   }
+//     ////   }
 // }
 // run().catch(console.dir);
 
@@ -469,7 +467,7 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    await client.connect();
+    // await client.connect();
 
     const collectionactive = client.db('activeUserDB').collection('user');
     const tipscollection = client.db('tipsDB').collection('tips');
@@ -625,7 +623,7 @@ async function run() {
       res.send('Hello Garden World! 🌱');
     });
 
-    await client.db('admin').command({ ping: 1 });
+    // await client.db('admin').command({ ping: 1 });
     console.log('MongoDB connected');
   } catch (err) {
     console.error('MongoDB connection error:', err);
