@@ -263,18 +263,201 @@
 // });
 
 
-require('dotenv').config()
-const express = require('express')
-const cors = require('cors')
-const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb')
+// require('dotenv').config()
+// const express = require('express')
+// const cors = require('cors')
+// const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb')
 
-const app = express()
-const port = process.env.PORT || 3000
+// const app = express()
+// const port = process.env.PORT || 3000
 
-app.use(cors())
-app.use(express.json())
+// app.use(cors())
+// app.use(express.json())
 
-const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@cluster0.w6vpek4.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`
+// const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@cluster0.w6vpek4.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`
+
+// const client = new MongoClient(uri, {
+//   serverApi: {
+//     version: ServerApiVersion.v1,
+//     strict: true,
+//     deprecationErrors: true,
+//   }
+// })
+
+// async function run() {
+//   try {
+//     await client.connect()
+
+//     const collectionactive = client.db('activeUserDB').collection('user')
+//     const tipscollection = client.db('tipsDB').collection('tips')
+
+//     // Active Gardeners (limit 6)
+//     app.get('/user', async (req, res) => {
+//       try {
+//         const result = await collectionactive.find({ status: "Active" }).limit(6).toArray()
+//         res.send(result)
+//       } catch (err) {
+//         console.error(err)
+//         res.status(500).send({ message: 'Failed to get active users' })
+//       }
+//     })
+
+//     // Browse Tips - Filter by difficultyLevel (optional)
+//     app.get('/tips', async (req, res) => {
+//       try {
+//         const difficulty = req.query.difficultyLevel
+//         const query = { availability: "Public" }
+//         if (difficulty) {
+//           query.difficulty = difficulty
+//         }
+//         const result = await tipscollection.find(query).toArray()
+//         res.send(result)
+//       } catch (err) {
+//         console.error(err)
+//         res.status(500).send({ message: 'Failed to get tips' })
+//       }
+//     })
+
+//     // My Tips - Get tips by author email (Public + Hidden)
+//     app.get('/mytips', async (req, res) => {
+//       try {
+//         const email = req.query.email
+//         if (!email) {
+//           return res.status(400).send({ message: 'Email is required' })
+//         }
+//         const result = await tipscollection.find({ authorEmail: email }).toArray()
+//         res.send(result)
+//       } catch (err) {
+//         console.error(err)
+//         res.status(500).send({ message: 'Failed to get my tips' })
+//       }
+//     })
+
+//     // Tip details by ID
+//     app.get('/tips/:id', async (req, res) => {
+//       try {
+//         const id = req.params.id
+//         if (!ObjectId.isValid(id)) {
+//           return res.status(400).send({ message: 'Invalid tip ID' })
+//         }
+//         const tip = await tipscollection.findOne({ _id: new ObjectId(id) })
+//         if (!tip) {
+//           return res.status(404).send({ message: 'Tip not found' })
+//         }
+//         res.send(tip)
+//       } catch (err) {
+//         console.error(err)
+//         res.status(500).send({ message: 'Failed to get tip details' })
+//       }
+//     })
+
+//     // Add new tip
+//     app.post('/tips', async (req, res) => {
+//       try {
+//         const tipData = req.body
+//         if (!tipData.title || !tipData.authorEmail) {
+//           return res.status(400).send({ message: 'Title and authorEmail are required' })
+//         }
+//         const result = await tipscollection.insertOne(tipData)
+//         res.send(result)
+//       } catch (err) {
+//         console.error(err)
+//         res.status(500).send({ message: 'Failed to add tip' })
+//       }
+//     })
+
+//     // Delete tip by ID
+//     app.delete('/tips/:id', async (req, res) => {
+//       try {
+//         const id = req.params.id
+//         if (!ObjectId.isValid(id)) {
+//           return res.status(400).send({ message: 'Invalid tip ID' })
+//         }
+//         const result = await tipscollection.deleteOne({ _id: new ObjectId(id) })
+//         if (result.deletedCount === 0) {
+//           return res.status(404).send({ message: 'Tip not found' })
+//         }
+//         res.send({ message: 'Tip deleted' })
+//       } catch (err) {
+//         console.error(err)
+//         res.status(500).send({ message: 'Failed to delete tip' })
+//       }
+//     })
+
+//     // Update tip by ID
+//     app.put('/tips/:id', async (req, res) => {
+//       try {
+//         const id = req.params.id
+//         if (!ObjectId.isValid(id)) {
+//           return res.status(400).send({ message: 'Invalid tip ID' })
+//         }
+//         const updatedTip = req.body
+//         const result = await tipscollection.updateOne(
+//           { _id: new ObjectId(id) },
+//           { $set: updatedTip }
+//         )
+//         if (result.matchedCount === 0) {
+//           return res.status(404).send({ message: 'Tip not found' })
+//         }
+//         res.send({ message: 'Tip updated' })
+//       } catch (err) {
+//         console.error(err)
+//         res.status(500).send({ message: 'Failed to update tip' })
+//       }
+//     })
+
+
+
+//     // Test route
+//     app.get('/', (req, res) => {
+//       res.send('Hello Garden World! 🌱')
+//     })
+
+//     await client.db('admin').command({ ping: 1 })
+//     console.log('MongoDB connected')
+//   } catch (err) {
+//     console.error('MongoDB connection error:', err)
+//   }
+// }
+
+// run().catch(console.dir)
+
+// app.listen(port, () => {
+//   console.log(`Server running at http://localhost:${port}`)
+// })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
+
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+
+const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@cluster0.w6vpek4.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 const client = new MongoClient(uri, {
   serverApi: {
@@ -282,144 +465,175 @@ const client = new MongoClient(uri, {
     strict: true,
     deprecationErrors: true,
   }
-})
+});
 
 async function run() {
   try {
-    await client.connect()
+    await client.connect();
 
-    const collectionactive = client.db('activeUserDB').collection('user')
-    const tipscollection = client.db('tipsDB').collection('tips')
+    const collectionactive = client.db('activeUserDB').collection('user');
+    const tipscollection = client.db('tipsDB').collection('tips');
 
     // Active Gardeners (limit 6)
     app.get('/user', async (req, res) => {
       try {
-        const result = await collectionactive.find({ status: "Active" }).limit(6).toArray()
-        res.send(result)
+        const result = await collectionactive.find({ status: "Active" }).limit(6).toArray();
+        res.send(result);
       } catch (err) {
-        console.error(err)
-        res.status(500).send({ message: 'Failed to get active users' })
+        console.error(err);
+        res.status(500).send({ message: 'Failed to get active users' });
       }
-    })
+    });
 
     // Browse Tips - Filter by difficultyLevel (optional)
     app.get('/tips', async (req, res) => {
       try {
-        const difficulty = req.query.difficultyLevel
-        const query = { availability: "Public" }
+        const difficulty = req.query.difficultyLevel;
+        const query = { availability: "Public" };
         if (difficulty) {
-          query.difficulty = difficulty
+          query.difficulty = difficulty;
         }
-        const result = await tipscollection.find(query).toArray()
-        res.send(result)
+        const result = await tipscollection.find(query).toArray();
+        res.send(result);
       } catch (err) {
-        console.error(err)
-        res.status(500).send({ message: 'Failed to get tips' })
+        console.error(err);
+        res.status(500).send({ message: 'Failed to get tips' });
       }
-    })
+    });
 
     // My Tips - Get tips by author email (Public + Hidden)
     app.get('/mytips', async (req, res) => {
       try {
-        const email = req.query.email
+        const email = req.query.email;
         if (!email) {
-          return res.status(400).send({ message: 'Email is required' })
+          return res.status(400).send({ message: 'Email is required' });
         }
-        const result = await tipscollection.find({ authorEmail: email }).toArray()
-        res.send(result)
+        const result = await tipscollection.find({ authorEmail: email }).toArray();
+        res.send(result);
       } catch (err) {
-        console.error(err)
-        res.status(500).send({ message: 'Failed to get my tips' })
+        console.error(err);
+        res.status(500).send({ message: 'Failed to get my tips' });
       }
-    })
+    });
 
     // Tip details by ID
     app.get('/tips/:id', async (req, res) => {
       try {
-        const id = req.params.id
+        const id = req.params.id;
         if (!ObjectId.isValid(id)) {
-          return res.status(400).send({ message: 'Invalid tip ID' })
+          return res.status(400).send({ message: 'Invalid tip ID' });
         }
-        const tip = await tipscollection.findOne({ _id: new ObjectId(id) })
+        const tip = await tipscollection.findOne({ _id: new ObjectId(id) });
         if (!tip) {
-          return res.status(404).send({ message: 'Tip not found' })
+          return res.status(404).send({ message: 'Tip not found' });
         }
-        res.send(tip)
+        res.send(tip);
       } catch (err) {
-        console.error(err)
-        res.status(500).send({ message: 'Failed to get tip details' })
+        console.error(err);
+        res.status(500).send({ message: 'Failed to get tip details' });
       }
-    })
+    });
 
     // Add new tip
     app.post('/tips', async (req, res) => {
       try {
-        const tipData = req.body
+        const tipData = req.body;
         if (!tipData.title || !tipData.authorEmail) {
-          return res.status(400).send({ message: 'Title and authorEmail are required' })
+          return res.status(400).send({ message: 'Title and authorEmail are required' });
         }
-        const result = await tipscollection.insertOne(tipData)
-        res.send(result)
+        // Initialize like count
+        tipData.totalLiked = 0;
+        const result = await tipscollection.insertOne(tipData);
+        res.send(result);
       } catch (err) {
-        console.error(err)
-        res.status(500).send({ message: 'Failed to add tip' })
+        console.error(err);
+        res.status(500).send({ message: 'Failed to add tip' });
       }
-    })
+    });
 
     // Delete tip by ID
     app.delete('/tips/:id', async (req, res) => {
       try {
-        const id = req.params.id
+        const id = req.params.id;
         if (!ObjectId.isValid(id)) {
-          return res.status(400).send({ message: 'Invalid tip ID' })
+          return res.status(400).send({ message: 'Invalid tip ID' });
         }
-        const result = await tipscollection.deleteOne({ _id: new ObjectId(id) })
+        const result = await tipscollection.deleteOne({ _id: new ObjectId(id) });
         if (result.deletedCount === 0) {
-          return res.status(404).send({ message: 'Tip not found' })
+          return res.status(404).send({ message: 'Tip not found' });
         }
-        res.send({ message: 'Tip deleted' })
+        res.send({ message: 'Tip deleted' });
       } catch (err) {
-        console.error(err)
-        res.status(500).send({ message: 'Failed to delete tip' })
+        console.error(err);
+        res.status(500).send({ message: 'Failed to delete tip' });
       }
-    })
+    });
 
     // Update tip by ID
     app.put('/tips/:id', async (req, res) => {
       try {
-        const id = req.params.id
+        const id = req.params.id;
         if (!ObjectId.isValid(id)) {
-          return res.status(400).send({ message: 'Invalid tip ID' })
+          return res.status(400).send({ message: 'Invalid tip ID' });
         }
-        const updatedTip = req.body
+        const updatedTip = req.body;
         const result = await tipscollection.updateOne(
           { _id: new ObjectId(id) },
           { $set: updatedTip }
-        )
+        );
         if (result.matchedCount === 0) {
-          return res.status(404).send({ message: 'Tip not found' })
+          return res.status(404).send({ message: 'Tip not found' });
         }
-        res.send({ message: 'Tip updated' })
+        res.send({ message: 'Tip updated' });
       } catch (err) {
-        console.error(err)
-        res.status(500).send({ message: 'Failed to update tip' })
+        console.error(err);
+        res.status(500).send({ message: 'Failed to update tip' });
       }
-    })
+    });
+
+    // Update like count by tip ID
+    app.patch('/tips/:id', async (req, res) => {
+      try {
+        const id = req.params.id;
+        if (!ObjectId.isValid(id)) {
+          return res.status(400).send({ message: 'Invalid tip ID' });
+        }
+        
+        const { totalLiked } = req.body;
+        if (typeof totalLiked !== 'number') {
+          return res.status(400).send({ message: 'totalLiked must be a number' });
+        }
+
+        const result = await tipscollection.updateOne(
+          { _id: new ObjectId(id) },
+          { $set: { totalLiked } }
+        );
+
+        if (result.matchedCount === 0) {
+          return res.status(404).send({ message: 'Tip not found' });
+        }
+
+        res.send({ message: 'Like count updated', totalLiked });
+      } catch (err) {
+        console.error(err);
+        res.status(500).send({ message: 'Failed to update like count' });
+      }
+    });
 
     // Test route
     app.get('/', (req, res) => {
-      res.send('Hello Garden World! 🌱')
-    })
+      res.send('Hello Garden World! 🌱');
+    });
 
-    await client.db('admin').command({ ping: 1 })
-    console.log('MongoDB connected')
+    await client.db('admin').command({ ping: 1 });
+    console.log('MongoDB connected');
   } catch (err) {
-    console.error('MongoDB connection error:', err)
+    console.error('MongoDB connection error:', err);
   }
 }
 
-run().catch(console.dir)
+run().catch(console.dir);
 
 app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`)
-})
+  console.log(`Server running at http://localhost:${port}`);
+});
