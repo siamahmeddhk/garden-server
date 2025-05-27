@@ -483,6 +483,28 @@ async function run() {
       }
     });
 
+    app.get('/topuser', async(req,res)=> {
+     const result = await collectionactive
+      .find({})
+      .sort({ totalSharedTips: -1 }) 
+      .limit(3) 
+      .toArray();
+
+    res.send(result[0]);
+    })
+
+
+    app.get('/alluser', async (req, res) => {
+      try {
+        const result = await collectionactive.find().toArray();
+        res.send(result);
+      } catch (err) {
+        console.error(err);
+        res.status(500).send({ message: 'Failed to get active users' });
+      }
+    });
+
+
     // Browse Tips - Filter by difficultyLevel (optional)
     app.get('/tips', async (req, res) => {
       try {
@@ -511,6 +533,18 @@ async function run() {
       } catch (err) {
         console.error(err);
         res.status(500).send({ message: 'Failed to get my tips' });
+      }
+    });
+
+
+    
+    app.get('/trandtips', async (req, res) => {
+      try {
+        const result = await tipscollection.find().limit(6).toArray();
+        res.send(result);
+      } catch (err) {
+        console.error(err);
+        res.status(500).send({ message: 'Failed to get active users' });
       }
     });
 
